@@ -25,3 +25,7 @@ Tap "O + enter" to open the front end. It should list out all the tools, prompts
 ## CI
 
 The `.github/workflows/ci.yml` workflow runs on pull requests and pushes to `main`. It installs dependencies with `npm ci` and runs `npm run type-check` and `npm run build`.
+
+## Worker subdomain flags (d434 containment)
+
+Wrangler turns `*.workers.dev` and per-version preview URLs back on at every deploy when `workers_dev` / `preview_urls` are missing or true. These configs set both explicitly to match the Cloudflare subdomain sweep (`workers_dev` = recorded state, `preview_urls = false`): `wrangler.json` [top] -> workers_dev=false. Do not remove the keys; probe through routes or custom domains, not `*.workers.dev`.
