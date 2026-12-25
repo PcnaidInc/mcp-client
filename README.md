@@ -28,4 +28,9 @@ The `.github/workflows/ci.yml` workflow runs on pull requests and pushes to `mai
 
 ## Worker subdomain flags (d434 containment)
 
+`npm run deploy` calls `get-subdomain.sh` with Bash, curl 7.55 or later and
+`jq`. Export `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and
+`WRANGLER_CI_OVERRIDE_NAME` first. The account ID and token must be single-line
+values. The helper sends the account URL and header to curl on separate streams.
+
 Wrangler turns `*.workers.dev` and per-version preview URLs back on at every deploy when `workers_dev` / `preview_urls` are missing or true. These configs set both explicitly to match the Cloudflare subdomain sweep (`workers_dev` = recorded state, `preview_urls = false`): `wrangler.json` [top] -> workers_dev=false. Do not remove the keys; probe through routes or custom domains, not `*.workers.dev`.
